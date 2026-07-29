@@ -13,9 +13,11 @@
     "@gravity-ui/icons": "^2.21.0",
     "@heroui/react": "^3.2.2",
     "@heroui/styles": "^3.2.2",
+    "framer-motion": "^12.43.0",
     "next": "16.2.12",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "tailwind-animations": "^1.0.2"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",

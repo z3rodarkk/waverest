@@ -1,5 +1,7 @@
 @import "tailwindcss";
+@import 'tailwind-animations';
 @import "@heroui/styles";
+
 
 @font-face {
     font-family: 'Plus Jakarta Sans';
@@ -76,7 +78,10 @@
     color-scheme: dark;
     /* Theme Colors (Dark Mode) */
     --accent: oklch(79.02% 0.1473 223.09);
+    --accent-muted: oklch(0.516 0.093 218.865);
+    --accent-foreground-deep: oklch(0.2277 0.0409 236.69);
     --accent-foreground: oklch(15% 0.0295 223.09);
+
     --background: oklch(12.00% 0.0000 223.09);
     --border: oklch(28.00% 0.0000 223.09);
     --danger: oklch(59.40% 0.1967 20.94);
@@ -106,4 +111,19 @@
     --surface-tertiary-foreground: oklch(99.11% 0.0000 223.09);
     --warning: oklch(82.03% 0.1388 72.65);
     --warning-foreground: oklch(21.03% 0.0059 72.65);
+}
+
+
+/* custom animations */
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+.animate-gradient {
+    background: linear-gradient(80deg, oklch(68.5% 0.169 237.323), oklch(58.8% 0.158 241.966), oklch(68.5% 0.169 237.323));
+    background-size: 200% 200%;
+    animation: gradient-animation 2s ease infinite;
 }
