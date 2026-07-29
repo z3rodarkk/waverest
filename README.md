@@ -2,6 +2,8 @@
 
 A modern web agency page built with Next.js 16, React 19, and Tailwind CSS v4.
 
+[See how could waverest look](https://www.figma.com/make/EOz9FfrzzC0leoprJmwbW8/Modern-Web-Agency-Website?t=fs24YNiUg9J0syqw-1).
+
 ## Tech Stack
 
 - **Next.js 16.2.12** - App Router architecture
