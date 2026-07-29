@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waverest
+
+A modern web agency page built with Next.js 16, React 19, and Tailwind CSS v4.
+
+## Tech Stack
+
+- **Next.js 16.2.12** - App Router architecture
+- **React 19** - Latest React with new features
+- **Tailwind CSS v4** - Modern utility-first CSS
+- **HeroUI** - UI component library
+- **Framer Motion** - Animation library
+- **Biome** - Fast linter and formatter (replaces ESLint/Prettier)
+- **TypeScript** - Type-safe development
+- **And more minor packages...**
+
+## Features
+
+- 🎨 Interactive grid background with cursor follow effect
+- 🎯 Responsive design with custom Tailwind utilities
+- ✨ Smooth animations and transitions
+- 🌙 Dark mode support
+- 📱 Mobile-first responsive layout
+- 🎭 Custom Plus Jakarta Sans font
+- 🧩 Component-based architecture
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Lint code with Biome
+npm run format   # Format code with Biome
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                 # Next.js App Router pages
+│   ├── layout.tsx      # Root layout
+│   ├── page.tsx        # Home page
+│   └── globals.css     # Global styles & theme
+├── components/
+│   ├── framer/         # Framer Motion components
+│   ├── layout/         # Layout components
+│   ├── parts/          # Page sections (Hero, Stack)
+│   └── ui/             # Reusable UI components
+└── public/             # Static assets
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Code Quality
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This project uses **Biome** for linting and formatting:
+- Automatic import organization
+- React and Next.js specific rules
+- Consistent 2-space indentation
+- Run `npm run lint` before committing
 
-## Deploy on Vercel
+## Development Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Uses Next.js 16 App Router (not Pages Router)
+- Path alias `@/*` maps to `./src/*`
+- Custom CSS variables for theming in `globals.css`
+- TypeScript strict mode enabled
+- No React import needed in components (automatic JSX runtime)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+
+No license (**Private Source Code**).
