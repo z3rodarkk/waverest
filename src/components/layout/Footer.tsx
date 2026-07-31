@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Envelope, LogoGithub, LogoLinkedin } from "@gravity-ui/icons";
+import {Envelope, LogoGithub, LogoLinkedin, LogoTelegram} from "@gravity-ui/icons";
 import { WaveMark } from "@/components/ui/WaveMark";
 
 export default function Footer() {
@@ -19,10 +19,10 @@ export default function Footer() {
               We design and build modern web products — from first concept to
               production deployment.
             </p>
-            <div className="flex gap-3 mt-1">
+            <div className="flex items-center content-center gap-3 mt-1">
               {[
-                { icon: LogoGithub, href: "#", label: "GitHub" },
-                { icon: LogoLinkedin, href: "#", label: "LinkedIn" },
+                { icon: LogoGithub, href: "https://github.com/waverest-official", label: "GitHub" },
+                { icon: LogoTelegram, href: "https://t.me/waverest_en", label: "Telegram" },
               ].map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -64,11 +64,11 @@ export default function Footer() {
               Get in touch
             </h4>
             <a
-              href="mailto:hello@waverest.dev"
+              href="mailto:waverest.contact@gmail.com"
               className="flex items-center gap-2 text-sm text-slate-400 hover:text-cyan-400 transition-colors duration-200"
             >
               <Envelope width={14} height={14} />
-              hello@waverest.dev
+              waverest.contact@gmail.com
             </a>
             <p className="text-sm text-slate-500 leading-relaxed">
               Available for new projects.
