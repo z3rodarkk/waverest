@@ -1,17 +1,17 @@
 import { Card } from "@/components/ui/Card";
 import { Mail, Globe, MapPin, CheckCircle2 as CheckCircle } from "lucide-react";
-import { LogoGithub, LogoLinkedin } from "@gravity-ui/icons";
+import {LogoGithub, LogoTelegram} from "@gravity-ui/icons";
 
 export default function ContactSidebar() {
   const contactItems = [
-    { icon: Mail, label: "Email", value: "hello@waverest.dev", href: "mailto:hello@waverest.dev" },
-    { icon: Globe, label: "Website", value: "waverest.dev", href: "#" },
+    { icon: Mail, label: "Email", value: "waverest.contact@gmail.com", href: "mailto:waverest.contact@gmail.com" },
+    { icon: Globe, label: "Website", value: "waverest.org", href: "waverest.org" },
     { icon: MapPin, label: "Location", value: "Remote — worldwide", href: undefined },
   ];
 
   const socials = [
-    { icon: LogoGithub, label: "GitHub", href: "#" },
-    { icon: LogoLinkedin, label: "LinkedIn", href: "#" },
+    { icon: LogoGithub, label: "GitHub", href: "https://github.com/waverest-official" },
+    { icon: LogoTelegram, label: "Telegram", href: "https://t.me/waverest_en" },
   ];
 
   return (

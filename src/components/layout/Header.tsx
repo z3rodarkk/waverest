@@ -26,10 +26,10 @@ export default function Header() {
                 : "bg-transparent"
         }`}>
             <div className="max-w-9/10 mx-auto px-6 py-4 flex flex-row justify-between items-center">
-                <div className={"flex flex-row items-center gap-2"}>
+                <Link href="/" className={"flex flex-row items-center gap-2"}>
                     <Image src="/logo.svg" alt="Vercel Logo" width={45} height={30} />
-                    <Link href="/" className={"text-accent font-bold text-[1.3rem]"}>Waverest</Link>
-                </div>
+                    <p className={"text-accent font-bold text-[1.3rem]"}>Waverest</p>
+                </Link>
                 <NavDrawer/>
             </div>
         </header>
