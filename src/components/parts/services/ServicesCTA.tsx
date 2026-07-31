@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
+import { Button } from "@heroui/react";
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -17,7 +17,11 @@ export default function ServicesCTA() {
           We take on a limited number of projects each quarter to ensure every client
           gets our full attention. Drop us a message and let's see if we're a fit.
         </p>
-        <Button variant="primary" size="lg" onClick={() => router.push("/contact")}>
+        <Button
+          size="lg"
+          onClick={() => router.push("/contact")}
+          className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 font-semibold"
+        >
           Start a conversation <ArrowRight size={16} />
         </Button>
       </div>

@@ -7,26 +7,16 @@ import ContactSidebar from "@/components/parts/contact/ContactSidebar";
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#070e1a] text-white min-h-screen">
-      <Container>
-        <Header />
-      </Container>
+      <>
+      <Header />
       <ContactHero />
 
-      <section className="py-12 pb-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-wrap gap-10">
-            <div className="flex-[3] min-w-[320px]">
+          <div className="contactPageWrap mx-auto grid max-w-9/10 gap-10 lg:grid-cols-[1fr_480px] lg:items-start mb-10">
               <ContactForm />
-            </div>
-            <div className="flex-[2] min-w-[280px]">
               <ContactSidebar />
-            </div>
           </div>
-        </div>
-      </section>
 
       <Footer />
-    </div>
+      </>
   );
 }

@@ -16,7 +16,7 @@ interface InteractiveGridProps {
 
 export default function InteractiveGrid({
   lineColor = "#ffffff",
-  opacity = 0.10,
+  opacity = 0.2,
   lineWidth = 1,
   cellSize = 40,
   revealRadius = 200,
@@ -104,7 +104,7 @@ export default function InteractiveGrid({
             const dy = mousePos.y - y
             const distance = Math.sqrt(dx * dx + dy * dy)
             const normalizedDistance = Math.min(distance / revealRadius, 1)
-            const brightnessBoost = opacity * 2 * (1 - normalizedDistance)
+            const brightnessBoost = opacity * 4 * (1 - normalizedDistance)
             alpha = opacity + brightnessBoost
           }
 

@@ -15,25 +15,25 @@ export function NavDrawer() {
             <Button variant="outline">
                 <Bars />
             </Button>
-            <Drawer.Backdrop>
+            <Drawer.Backdrop variant="blur">
                 <Drawer.Content placement="top">
-                    <Drawer.Dialog>
+                    <Drawer.Dialog className={"bg-background-secondary"}>
                         <Drawer.CloseTrigger />
                         <Drawer.Header>
-                            <Drawer.Heading>Where navigating?</Drawer.Heading>
+                            <Drawer.Heading className={"text-xl"}>Where navigating?</Drawer.Heading>
                         </Drawer.Header>
                         <Drawer.Body>
                             <nav className="flex flex-col gap-1">
                                 {navItems.map((item) => (
-                                    <Link href={`/${item.label.toLowerCase()}`} key={item.label} className="rounded-xl px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-default cursor-pointer" >
-                                            <button
-                                                key={item.label}
-                                                type="button"
-                                                className={"flex flex-row items-center gap-2 cursor-pointer"}
-                                            >
-                                                <item.icon className="size-5 text-muted" />
-                                                {item.label}
-                                            </button>
+                                    <Link href={`/${item.label.toLowerCase()}`} key={item.label} className="rounded-xl px-3 py-2.5 text-base text-foreground transition-colors hover:bg-default cursor-pointer" >
+                                        <button
+                                            key={item.label}
+                                            type="button"
+                                            className={"flex flex-row items-center gap-2 cursor-pointer"}
+                                        >
+                                            <item.icon className="size-5 text-cyan-500" />
+                                            {item.label}
+                                        </button>
                                     </Link>
                                 ))}
                             </nav>

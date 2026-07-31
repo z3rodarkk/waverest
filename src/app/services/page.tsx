@@ -76,12 +76,12 @@ export default function ServicesPage() {
 
   return (
     <div className="bg-[#070e1a] text-white min-h-screen">
-      <Container>
-        <Header/>
-      </Container>
+      <Header/>
 
       <ServicesHero />
+
       <ProcessTimeline />
+
       <ServicesGrid services={services} />
       <ServicesCTA />
       <Footer />

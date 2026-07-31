@@ -98,16 +98,12 @@
 }
 
 /* Custom animations */
+
+
 @keyframes gradient-animation {
     0% { background-position: 0% 0%; }
     50% { background-position: 100% 100%; }
     100% { background-position: 0% 0%; }
-}
-
-.animate-gradient {
-    background: linear-gradient(80deg, #22d3ee, #2563eb, #22d3ee);
-    background-size: 200% 200%;
-    animation: gradient-animation 2s ease infinite;
 }
 
 @keyframes float {
@@ -121,14 +117,17 @@
     }
 }
 
+
+
+.animate-gradient {
+    background: linear-gradient(80deg, #22d3ee, #2563eb, #22d3ee);
+    background-size: 200% 200%;
+    animation: gradient-animation 2s ease infinite;
+}
+
+
+
 /* Utility classes */
 .bg-gradient-radial {
     background: radial-gradient(ellipse at center, var(--tw-gradient-stops));
-}
-
-/* Global styles */
-body {
-    font-family: var(--font-sans);
-    background-color: var(--background);
-    color: var(--foreground);
 }

@@ -10,15 +10,21 @@ import CTABanner from "@/components/parts/CTABanner";
 export default function Home() {
   return (
       <div className="bg-[#070e1a] text-white min-h-screen">
-          <Container>
-              <Header/>
-          </Container>
+          <Header/>
 
           <Hero/>
           <Stack/>
-          <ValueProps/>
+
+          <Container>
+              <ValueProps/>
+          </Container>
+
           <Stats/>
-          <CTABanner/>
+
+          <Container>
+              <CTABanner/>
+          </Container>
+
           <Footer/>
       </div>
   );
