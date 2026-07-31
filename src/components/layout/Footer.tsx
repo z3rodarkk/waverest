@@ -1,0 +1,90 @@
+import Link from "next/link";
+import { Envelope, LogoGithub, LogoLinkedin } from "@gravity-ui/icons";
+import { WaveMark } from "@/components/ui/WaveMark";
+
+export default function Footer() {
+  return (
+    <footer className="bg-[#050c17] border-t border-cyan-500/10">
+      <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {/* Brand */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-2.5">
+              <WaveMark size={24} />
+              <span className="text-base font-bold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
+                Waverest
+              </span>
+            </div>
+            <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
+              We design and build modern web products — from first concept to
+              production deployment.
+            </p>
+            <div className="flex gap-3 mt-1">
+              {[
+                { icon: LogoGithub, href: "#", label: "GitHub" },
+                { icon: LogoLinkedin, href: "#", label: "LinkedIn" },
+              ].map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="w-9 h-9 rounded-lg bg-[#0d1e35] border border-cyan-500/15 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-200"
+                >
+                  <Icon width={15} height={15} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Quick links */}
+          <div className="flex flex-col gap-4">
+            <h4 className="text-sm font-semibold text-white uppercase tracking-wider">
+              Navigation
+            </h4>
+            <nav className="flex flex-col gap-2.5">
+              {[
+                { to: "/", label: "Home" },
+                { to: "/services", label: "Services" },
+                { to: "/contact", label: "Contact" },
+              ].map(({ to, label }) => (
+                <Link
+                  key={to}
+                  href={to}
+                  className="text-sm text-slate-400 hover:text-cyan-400 transition-colors duration-200 w-fit"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Contact */}
+          <div className="flex flex-col gap-4">
+            <h4 className="text-sm font-semibold text-white uppercase tracking-wider">
+              Get in touch
+            </h4>
+            <a
+              href="mailto:hello@waverest.dev"
+              className="flex items-center gap-2 text-sm text-slate-400 hover:text-cyan-400 transition-colors duration-200"
+            >
+              <Envelope width={14} height={14} />
+              hello@waverest.dev
+            </a>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              Available for new projects.
+              <br />
+              We typically respond within 24 hours.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-14 pt-6 border-t border-cyan-500/8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-xs text-slate-600">
+            © {new Date().getFullYear()} Waverest. All rights reserved.
+          </p>
+          <p className="text-xs text-slate-600">Built with React & Next.js</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

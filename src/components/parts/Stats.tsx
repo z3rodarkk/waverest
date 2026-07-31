@@ -1,0 +1,29 @@
+"use client"
+
+export default function Stats() {
+  const stats = [
+    { value: "40+", label: "Projects delivered" },
+    { value: "5 yrs", label: "Industry experience" },
+    { value: "12", label: "Team members" },
+    { value: "99%", label: "Client satisfaction" },
+  ];
+
+  return (
+    <section className="py-20 bg-gradient-to-r from-[#0a1628] via-[#0c1f3a] to-[#0a1628] border-y border-cyan-500/10">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {stats.map(({ value, label }) => (
+            <div key={label} className="text-center">
+              <p className="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent mb-2">
+                {value}
+              </p>
+              <p className="text-sm text-slate-400 font-medium uppercase tracking-wider">
+                {label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

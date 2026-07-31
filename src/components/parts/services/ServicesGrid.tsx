@@ -1,0 +1,60 @@
+"use client";
+
+import { Card } from "@/components/ui/Card";
+import { ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import type { LucideIcon } from "lucide-react";
+
+interface Service {
+  icon: LucideIcon;
+  title: string;
+  tag: string;
+  desc: string;
+  color: string;
+  border: string;
+  iconColor: string;
+}
+
+interface ServicesGridProps {
+  services: Service[];
+}
+
+export default function ServicesGrid({ services }: ServicesGridProps) {
+  const router = useRouter();
+
+  return (
+    <section className="py-24">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex flex-wrap gap-6">
+          {services.map(({ icon: Icon, title, tag, desc, color, border, iconColor }) => (
+            <Card key={title} className="p-8 flex flex-col gap-5 flex-1 min-w-[320px]">
+              <div className="flex items-start justify-between">
+                <div
+                  className={`w-[52px] h-[52px] rounded-xl bg-gradient-to-br flex items-center justify-center border ${color} ${border}`}
+                >
+                  <Icon size={22} className={iconColor} />
+                </div>
+                <span className="text-xs font-semibold text-slate-500 bg-[#162032] px-2.5 py-1 rounded-lg border border-white/5">
+                  {tag}
+                </span>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white mb-2">{title}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
+              </div>
+              <div className="mt-auto pt-2">
+                <button
+                  onClick={() => router.push("/contact")}
+                  className="flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors group"
+                >
+                  Learn more
+                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+                </button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

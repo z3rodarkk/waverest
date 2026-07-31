@@ -2,7 +2,6 @@
 @import 'tailwind-animations';
 @import "@heroui/styles";
 
-
 @font-face {
     font-family: 'Plus Jakarta Sans';
     src: url('../../public/PlusJakarataSans.ttf') format('truetype');
@@ -20,102 +19,85 @@
 }
 
 /*
- * HeroUI Theme Customization
- * Add this to your global.css after importing @heroui/styles
- * Only includes variables users need to customize
- * @see https://heroui.com/docs/react/getting-started/theming
+ * Waverest Theme - Dark ocean aesthetic
+ * Cyan/blue gradient with deep navy backgrounds
  */
+:root {
+    /* Base colors - dark ocean theme */
+    --background: #070e1a;
+    --background-secondary: #060c16;
+    --background-card: #0d1e35;
+    --background-card-hover: #162032;
 
-:root,
+    /* Text colors */
+    --foreground: #ffffff;
+    --foreground-muted: #e8f4ff;
+    --foreground-slate: #cbd5e1;
+    --foreground-slate-400: #94a3b8;
+    --foreground-slate-500: #64748b;
+    --foreground-slate-600: #475569;
+
+    /* Brand colors - cyan to blue gradient */
+    --cyan-300: #67e8f9;
+    --cyan-400: #22d3ee;
+    --cyan-500: #06b6d4;
+    --cyan-600: #0891b2;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --sky-200: #bae6fd;
+    --sky-400: #38bdf8;
+
+    /* Interactive states */
+    --border-subtle: rgba(6, 182, 212, 0.1);
+    --border-medium: rgba(6, 182, 212, 0.2);
+    --border-strong: rgba(6, 182, 212, 0.4);
+
+    /* Effects */
+    --shadow-cyan: rgba(6, 182, 212, 0.25);
+    --shadow-cyan-hover: rgba(6, 182, 212, 0.4);
+
+    /* Border radius */
+    --radius: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+
+    /* Font family */
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
+/* HeroUI compatibility layer */
 .light,
 .default,
 [data-theme="light"],
 [data-theme="default"] {
-    /* Theme Colors (Light Mode) */
-    --accent: oklch(79.02% 0.1473 223.09);
-    --accent-foreground: oklch(15% 0.0295 223.09);
-    --background: oklch(97.02% 0.0000 223.09);
-    --border: oklch(90.00% 0.0000 223.09);
-    --danger: oklch(65.32% 0.2328 22.05);
-    --danger-foreground: oklch(99.11% 0 0);
-    --default: oklch(94.00% 0.0000 223.09);
-    --default-foreground: oklch(21.03% 0.0059 223.09);
-    --field-background: oklch(100.00% 0.0000 223.09);
+    --accent: var(--cyan-500);
+    --accent-foreground: var(--background);
+    --field-background: rgba(255, 255, 255, 0.05);
     --field-border: transparent;
-    --field-foreground: oklch(21.03% 0.0000 223.09);
-    --field-placeholder: oklch(55.17% 0.0000 223.09);
-    --focus: oklch(79.02% 0.1473 223.09);
-    --foreground: oklch(21.03% 0.0000 223.09);
-    --muted: oklch(55.17% 0.0000 223.09);
-    --overlay: oklch(100.00% 0.0000 223.09);
-    --overlay-foreground: oklch(21.03% 0.0000 223.09);
-    --scrollbar: oklch(87.10% 0.0000 223.09);
-    --segment: oklch(100.00% 0.0000 223.09);
-    --segment-foreground: oklch(21.03% 0.0000 223.09);
-    --separator: oklch(92.00% 0.0000 223.09);
-    --success: oklch(73.29% 0.1935 147.12);
-    --success-foreground: oklch(21.03% 0.0059 147.12);
-    --surface: oklch(100.00% 0.0000 223.09);
-    --surface-foreground: oklch(21.03% 0.0000 223.09);
-    --surface-secondary: oklch(95.24% 0.0000 223.09);
-    --surface-secondary-foreground: oklch(21.03% 0.0000 223.09);
-    --surface-tertiary: oklch(93.73% 0.0000 223.09);
-    --surface-tertiary-foreground: oklch(21.03% 0.0000 223.09);
-    --warning: oklch(78.19% 0.1585 68.64);
-    --warning-foreground: oklch(21.03% 0.0059 68.64);
-
-    /* Border Radius */
-    --radius: 0.5rem;
-    --field-radius: 0.75rem;
-
-    /* Font Family */
-    /* Make sure to load Plus Jakarta Sans font in your app */
-    --font-sans: "Plus Jakarta Sans", sans-serif;
+    --field-foreground: var(--foreground-muted);
+    --field-placeholder: var(--foreground-slate-500);
+    --focus: var(--cyan-400);
+    --muted: var(--foreground-slate-400);
+    --separator: var(--border-subtle);
 }
 
 .dark,
 [data-theme="dark"] {
     color-scheme: dark;
-    /* Theme Colors (Dark Mode) */
-    --accent: oklch(79.02% 0.1473 223.09);
-    --accent-muted: oklch(0.516 0.093 218.865);
-    --accent-foreground-deep: oklch(0.2277 0.0409 236.69);
-    --accent-foreground: oklch(15% 0.0295 223.09);
-
-    --background: oklch(12.00% 0.0000 223.09);
-    --border: oklch(28.00% 0.0000 223.09);
-    --danger: oklch(59.40% 0.1967 20.94);
-    --danger-foreground: oklch(99.11% 0 0);
-    --default: oklch(27.40% 0.0000 223.09);
-    --default-foreground: oklch(99.11% 0 0);
-    --field-background: oklch(21.03% 0.0000 223.09);
+    --accent: var(--cyan-500);
+    --accent-foreground: var(--background);
+    --field-background: var(--background-card-hover);
     --field-border: transparent;
-    --field-foreground: oklch(99.11% 0.0000 223.09);
-    --field-placeholder: oklch(70.50% 0.0000 223.09);
-    --focus: oklch(79.02% 0.1473 223.09);
-    --foreground: oklch(99.11% 0.0000 223.09);
-    --muted: oklch(70.50% 0.0000 223.09);
-    --overlay: oklch(21.03% 0.0000 223.09);
-    --overlay-foreground: oklch(99.11% 0.0000 223.09);
-    --scrollbar: oklch(70.50% 0.0000 223.09);
-    --segment: oklch(39.64% 0.0000 223.09);
-    --segment-foreground: oklch(99.11% 0.0000 223.09);
-    --separator: oklch(25.00% 0.0000 223.09);
-    --success: oklch(73.29% 0.1935 147.12);
-    --success-foreground: oklch(21.03% 0.0059 147.12);
-    --surface: oklch(21.03% 0.0000 223.09);
-    --surface-foreground: oklch(99.11% 0.0000 223.09);
-    --surface-secondary: oklch(25.70% 0.0000 223.09);
-    --surface-secondary-foreground: oklch(99.11% 0.0000 223.09);
-    --surface-tertiary: oklch(27.21% 0.0000 223.09);
-    --surface-tertiary-foreground: oklch(99.11% 0.0000 223.09);
-    --warning: oklch(82.03% 0.1388 72.65);
-    --warning-foreground: oklch(21.03% 0.0059 72.65);
+    --field-foreground: var(--foreground-muted);
+    --field-placeholder: var(--foreground-slate-500);
+    --focus: var(--cyan-400);
+    --muted: var(--foreground-slate-400);
+    --separator: var(--border-subtle);
 }
 
-
-/* custom animations */
-
+/* Custom animations */
 @keyframes gradient-animation {
     0% { background-position: 0% 0%; }
     50% { background-position: 100% 100%; }
@@ -123,7 +105,30 @@
 }
 
 .animate-gradient {
-    background: linear-gradient(80deg, oklch(68.5% 0.169 237.323), oklch(58.8% 0.158 241.966), oklch(68.5% 0.169 237.323));
+    background: linear-gradient(80deg, #22d3ee, #2563eb, #22d3ee);
     background-size: 200% 200%;
     animation: gradient-animation 2s ease infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-16px) scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Utility classes */
+.bg-gradient-radial {
+    background: radial-gradient(ellipse at center, var(--tw-gradient-stops));
+}
+
+/* Global styles */
+body {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
 }
