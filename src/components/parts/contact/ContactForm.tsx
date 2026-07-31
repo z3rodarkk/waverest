@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
+import { Button } from "@heroui/react";
 import { ArrowRight } from "lucide-react";
 
 function Input({
@@ -137,10 +137,9 @@ export default function ContactForm() {
         <div className="pt-1">
           <Button
             type="submit"
-            variant="primary"
             size="lg"
-            disabled={sending}
-            className="w-full sm:w-auto"
+            isDisabled={sending}
+            className="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 font-semibold"
           >
             {sending ? (
               <>

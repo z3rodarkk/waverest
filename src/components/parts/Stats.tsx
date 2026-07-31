@@ -9,12 +9,12 @@ export default function Stats() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-r from-[#0a1628] via-[#0c1f3a] to-[#0a1628] border-y border-cyan-500/10">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+    <section className="py-20 max-sm:py-10 bg-gradient-to-r from-[#0a1628] via-[#0c1f3a] to-[#0a1628] border-y border-cyan-500/10">
+      <div className="max-w-9/10 mx-auto px-6 max-sm:px-0">
+        <div className="flex justify-center gap-15 max-w-7/10 mx-auto max-sm:flex-wrap max-sm:gap-10">
           {stats.map(({ value, label }) => (
             <div key={label} className="text-center">
-              <p className="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent mb-2">
+              <p className="text-5xl max-sm:text-xl font-extrabold leading-tight bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent mb-2">
                 {value}
               </p>
               <p className="text-sm text-slate-400 font-medium uppercase tracking-wider">

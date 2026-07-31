@@ -1,6 +1,7 @@
 "use client";
 
 import { Card } from "@/components/ui/Card";
+import { Button } from "@heroui/react";
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
@@ -24,7 +25,7 @@ export default function ServicesGrid({ services }: ServicesGridProps) {
 
   return (
     <section className="py-24">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-9/10 mx-auto px-6">
         <div className="flex flex-wrap gap-6">
           {services.map(({ icon: Icon, title, tag, desc, color, border, iconColor }) => (
             <Card key={title} className="p-8 flex flex-col gap-5 flex-1 min-w-[320px]">
@@ -43,13 +44,14 @@ export default function ServicesGrid({ services }: ServicesGridProps) {
                 <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
               </div>
               <div className="mt-auto pt-2">
-                <button
+                <Button
+                  variant="ghost"
                   onClick={() => router.push("/contact")}
-                  className="flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors group"
+                  className="text-cyan-400 hover:text-cyan-300 font-semibold p-0 h-auto min-w-0 inline-flex items-center gap-1"
                 >
                   Learn more
-                  <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
-                </button>
+                  <ArrowRight size={14} />
+                </Button>
               </div>
             </Card>
           ))}

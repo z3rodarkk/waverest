@@ -10,7 +10,7 @@ export default function ProcessTimeline() {
 
   return (
     <section className="py-12 bg-[#060c16] border-y border-cyan-500/8">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-9/10 mx-auto px-6">
         <div className="flex flex-wrap gap-6">
           {process.map(({ step, title, desc }, i) => (
             <div key={step} className="flex gap-4 items-start flex-1 min-w-[160px]">
