@@ -41,7 +41,7 @@ export default async function sendEmail(form: ContactForm) {
         };
 
         const result = await resend.emails.send({
-            from: "onboarding@resend.dev",
+            from: cleanedForm.email,
             to: "waverest.contact@gmail.com",
             subject: `New message from ${cleanedForm.name}`,
             html: `
