@@ -41,16 +41,30 @@ export default async function sendEmail(form: ContactForm) {
         };
 
         const result = await resend.emails.send({
-            from: cleanedForm.email,
+            from: "onboarding@resend.dev",
             to: "waverest.contact@gmail.com",
-            subject: `New message from ${cleanedForm.name}`,
+            subject: `New contact from ${cleanedForm.name}`,
             html: `
-          <p><strong>Name:</strong> ${cleanedForm.name}</p>
-          <p><strong>Email:</strong> ${cleanedForm.email}</p>
-          <p><strong>Company:</strong> ${cleanedForm.company}</p>
-          <p><strong>Message:</strong></p>
-          <p>${cleanedForm.message}</p>
-        `,
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="utf-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                </head>
+                <body style="margin: 0; padding: 0; background: #0a0f1a; font-family: system-ui, -apple-system, sans-serif;">
+                    <div style="background: #0a0f1a; color: #e2e8f0; padding: 40px 20px; min-height: 100vh;">
+                        <div style="max-width: 600px; margin: 0 auto; background: #0d1521; padding: 32px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h2 style="color: #22d3ee; margin-top: 0; margin-bottom: 24px;">New Contact Message</h2>
+                            <p style="margin: 8px 0;"><strong style="color: #38bdf8;">Name:</strong> ${cleanedForm.name}</p>
+                            <p style="margin: 8px 0;"><strong style="color: #38bdf8;">Email:</strong> ${cleanedForm.email}</p>
+                            <p style="margin: 8px 0;"><strong style="color: #38bdf8;">Company:</strong> ${cleanedForm.company}</p>
+                            <p style="margin: 16px 0 8px 0;"><strong style="color: #38bdf8;">Message:</strong></p>
+                            <p style="background: #162032; padding: 16px; border-radius: 6px; border-left: 3px solid #22d3ee; margin: 0;">${cleanedForm.message}</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `,
         });
 
         if (result.error) {
