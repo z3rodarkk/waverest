@@ -86,12 +86,20 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    console.log("Form submitted", form);
 
+    if (!form.name || !form.email || !form.message) {
+      console.log("Validation failed", { name: form.name, email: form.email, message: form.message });
+      return;
+    }
+
+    console.log("Starting send...");
     setSending(true);
 
     try {
+      console.log("Calling triggerResend...");
       const result = await triggerResend(form);
+      console.log("Result:", result);
 
       if (result.success) {
         alert("Message sent! We'll get back to you within 24 hours.");
