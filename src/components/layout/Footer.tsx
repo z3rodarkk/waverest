@@ -80,7 +80,7 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-4 max-w-9/10">
+          <div className="flex flex-col gap-3 max-w-9/10">
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider">
               Get in touch
             </h4>
@@ -91,11 +91,10 @@ export default function Footer() {
               <Envelope width={14} height={14} />
               waverest.contact@gmail.com
             </a>
-            <div className="text-sm text-slate-500 leading-relaxed">
+            <div className="text-sm text-slate-500">
               <span className={isLoading ? "text-slate-400" : isAvaliable ? "text-cyan-500" : "text-cyan-600"}>
                 <p>{isLoading ? "Loading..." : isAvaliable ? "Available for new projects." : "Currently we're busy for new projects :<"}</p>
               </span>
-              <br />
               We typically respond within 24 hours.
             </div>
           </div>
