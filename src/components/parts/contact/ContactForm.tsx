@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@heroui/react";
+import { Input as HeroInput } from "@heroui/react";
 import { ArrowRight } from "lucide-react";
+import triggerResend from "@/lib/resend/send";
 
 function Input({
   label,
@@ -24,13 +26,14 @@ function Input({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-semibold text-sky-200">
+      <label htmlFor={name} className="text-sm font-semibold text-sky-200">
         {label}
         {required && <span className="text-cyan-400 ml-1">*</span>}
       </label>
       <input
-        type={type}
+        id={name}
         name={name}
+        type={type}
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -58,7 +61,7 @@ function Textarea({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-semibold text-sky-200">
+      <label htmlFor={label} className="text-sm font-semibold text-sky-200">
         {label}
         {required && <span className="text-cyan-400 ml-1">*</span>}
       </label>
@@ -84,14 +87,21 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
+
     setSending(true);
-    await new Promise((r) => setTimeout(r, 1200));
+
+    // await new Promise((r) => setTimeout(r, 1200));
+
+    await triggerResend(form);
+
     setSending(false);
     alert("Message sent! We'll get back to you within 24 hours.");
     setForm({ name: "", email: "", company: "", message: "" });
   };
 
+
   return (
+
     <Card className="p-8" hover={false}>
       <h2 className="text-xl font-bold text-white mb-1">Send us a message</h2>
       <p className="text-sm text-slate-400 mb-8">

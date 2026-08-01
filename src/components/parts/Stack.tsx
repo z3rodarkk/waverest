@@ -10,21 +10,20 @@ export default function Stack() {
         let normalizedToolName = toolName.replace(/\./g,' ');
         normalizedToolName = normalizedToolName.replace(/ /g,'');
         normalizedToolName = normalizedToolName.toString().toLowerCase();
-        console.log(normalizedToolName);
         return normalizedToolName;
     }
 
     return (
-        <section className="py-24 bg-[#060c16]">
+        <section className="py-24 max-lg:py-12 bg-[#060c16]">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="text-center mb-14">
                     <Badge className="mb-4">Our toolkit</Badge>
                     <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                        Built on the best stack
+                        Building on the best stack
                     </h2>
                     <p className="mt-4 text-slate-400 max-w-xl mx-auto">
-                        We work exclusively with modern, battle-tested tools — so your product
-                        stays maintainable and future-proof.
+                        We work 99% of the time with modern, battle-tested tools — so your product
+                        stays maintainable, balanced and future-proof.
                     </p>
                 </div>
 
@@ -37,6 +36,7 @@ export default function Stack() {
                             <div className="transition-transform duration-300 group-hover:scale-110">
                                 <Image src={`/${normalizeToolName(tech)}.svg`} alt={tech} width={30} height={30}></Image>
                             </div>
+
                             <span className="text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
                                 {tech}
                             </span>
