@@ -91,13 +91,13 @@ export default function Footer() {
               <Envelope width={14} height={14} />
               waverest.contact@gmail.com
             </a>
-            <p className="text-sm text-slate-500 leading-relaxed">
+            <div className="text-sm text-slate-500 leading-relaxed">
               <span className={isLoading ? "text-slate-400" : isAvaliable ? "text-cyan-500" : "text-cyan-600"}>
                 <p>{isLoading ? "Loading..." : isAvaliable ? "Available for new projects." : "Currently we're busy for new projects :<"}</p>
               </span>
               <br />
               We typically respond within 24 hours.
-            </p>
+            </div>
           </div>
         </div>
 

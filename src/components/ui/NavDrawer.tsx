@@ -1,31 +1,48 @@
-import type {ComponentType, SVGProps} from "react";
-import {Wrench, Comments, Bars} from "@gravity-ui/icons";
+import {ComponentType, SVGProps, useState} from "react";
+import {Wrench, Comments, Bars, AlmostEqual, House} from "@gravity-ui/icons";
 import {Button, Drawer} from "@heroui/react";
 import Link from "next/link";
-
+import {usePathname} from "next/navigation";
 
 export function NavDrawer() {
-    const navItems: {icon: ComponentType<SVGProps<SVGSVGElement>>; label: string}[] = [
-        {icon: Wrench, label: "Services"},
-        {icon: Comments, label: "Contact"},
-    ];
+
+    type NavItem = {
+        icon: ComponentType<SVGProps<SVGSVGElement>>;
+        label: string;
+        url: string;
+    };
+
+    const navItems = [
+        {icon: House, label: "Main", url: "/"},
+        {icon: Wrench, label: "Services", url: "/services"},
+        {icon: Comments, label: "Contact", url: "/contact"}
+    ] as const
+
+    const [isOpened, setIsOpened] = useState<boolean>(false);
+    const pathname = usePathname();
+
+    const handleNavClick = (url: string) => {
+        if (pathname === url) {
+            setIsOpened(false);
+        }
+    };
 
     return (
-        <Drawer>
-            <Button variant="outline">
+        <Drawer isOpen={isOpened} onOpenChange={setIsOpened}>
+            <Button variant="outline" onClick={() => setIsOpened(true)}>
                 <Bars />
             </Button>
-            <Drawer.Backdrop variant="blur">
+            <Drawer.Backdrop variant="blur" isDismissable={true}>
                 <Drawer.Content placement="top">
                     <Drawer.Dialog className={"bg-background-secondary"}>
-                        <Drawer.CloseTrigger />
+                        <Drawer.CloseTrigger onClick={() => setIsOpened(false)} />
                         <Drawer.Header>
                             <Drawer.Heading className={"text-xl"}>Where navigating?</Drawer.Heading>
                         </Drawer.Header>
                         <Drawer.Body>
                             <nav className="flex flex-col gap-1">
                                 {navItems.map((item) => (
-                                    <Link href={`/${item.label.toLowerCase()}`} key={item.label} className="rounded-xl px-3 py-2.5 text-base text-foreground transition-colors hover:bg-default cursor-pointer" >
+                                    <Link href={item.url} key={item.label} className="rounded-xl px-3 py-2.5 text-base text-foreground transition-colors hover:bg-default cursor-pointer" onClick={() => handleNavClick(item.url)}>
                                         <button
                                             key={item.label}
                                             type="button"
