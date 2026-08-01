@@ -1,7 +1,6 @@
 "use server";
 
 import { Resend } from "resend";
-import DOMPurify from "isomorphic-dompurify";
 
 type ContactForm = {
     name: string;
@@ -9,6 +8,18 @@ type ContactForm = {
     company: string;
     message: string;
 };
+
+// Simple HTML escaping for server-side sanitization
+function escapeHtml(text: string): string {
+    const map: Record<string, string> = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    };
+    return text.replace(/[&<>"']/g, (m) => map[m]);
+}
 
 export default async function sendEmail(form: ContactForm) {
     try {
@@ -21,11 +32,12 @@ export default async function sendEmail(form: ContactForm) {
 
         const resend = new Resend(apiKey);
 
+        // Basic validation and sanitization
         const cleanedForm = {
-            name: DOMPurify.sanitize(form.name),
-            email: DOMPurify.sanitize(form.email),
-            company: DOMPurify.sanitize(form.company),
-            message: DOMPurify.sanitize(form.message),
+            name: escapeHtml(form.name.trim().slice(0, 100)),
+            email: form.email.trim().slice(0, 254), // Email max length
+            company: escapeHtml(form.company.trim().slice(0, 100)),
+            message: escapeHtml(form.message.trim().slice(0, 2000)),
         };
 
         const result = await resend.emails.send({
@@ -33,10 +45,11 @@ export default async function sendEmail(form: ContactForm) {
             to: "waverest.contact@gmail.com",
             subject: `New message from ${cleanedForm.name}`,
             html: `
-          <p>Name: ${cleanedForm.name}</p>
-          <p>Email: ${cleanedForm.email}</p>
-          <p>Company: ${cleanedForm.company}</p>
-          <p>Message: ${cleanedForm.message}</p>
+          <p><strong>Name:</strong> ${cleanedForm.name}</p>
+          <p><strong>Email:</strong> ${cleanedForm.email}</p>
+          <p><strong>Company:</strong> ${cleanedForm.company}</p>
+          <p><strong>Message:</strong></p>
+          <p>${cleanedForm.message}</p>
         `,
         });
 
