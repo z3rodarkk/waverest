@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/Card";
 import { Mail, Globe, MapPin, CheckCircle2 as CheckCircle } from "lucide-react";
-import {LogoGithub, LogoTelegram} from "@gravity-ui/icons";
+import {Camera, LogoGithub, LogoTelegram} from "@gravity-ui/icons";
 
 export default function ContactSidebar() {
   const contactItems = [
@@ -12,6 +12,7 @@ export default function ContactSidebar() {
   const socials = [
     { icon: LogoGithub, label: "GitHub", href: "https://github.com/waverest-official" },
     { icon: LogoTelegram, label: "Telegram", href: "https://t.me/waverest_en" },
+    { icon: Camera, label: "Instagram", href: "https://www.instagram.com/_waverest/" },
   ];
 
   return (
