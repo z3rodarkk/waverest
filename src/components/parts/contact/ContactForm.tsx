@@ -90,13 +90,21 @@ export default function ContactForm() {
 
     setSending(true);
 
-    // await new Promise((r) => setTimeout(r, 1200));
+    try {
+      const result = await triggerResend(form);
 
-    await triggerResend(form);
-
-    setSending(false);
-    alert("Message sent! We'll get back to you within 24 hours.");
-    setForm({ name: "", email: "", company: "", message: "" });
+      if (result.success) {
+        alert("Message sent! We'll get back to you within 24 hours.");
+        setForm({ name: "", email: "", company: "", message: "" });
+      } else {
+        alert(`Failed to send message: ${result.error || "Unknown error"}`);
+      }
+    } catch (error) {
+      console.error("Submit error:", error);
+      alert("Failed to send message. Please try again later.");
+    } finally {
+      setSending(false);
+    }
   };
 
 

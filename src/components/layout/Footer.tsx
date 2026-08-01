@@ -1,6 +1,6 @@
 "use client"
 import Link from "next/link";
-import {Envelope, LogoGithub, LogoLinkedin, LogoTelegram} from "@gravity-ui/icons";
+import {Camera, Envelope, LogoGithub, LogoLinkedin, LogoTelegram} from "@gravity-ui/icons";
 import { WaveMark } from "@/components/ui/WaveMark";
 import getStatus from "@/lib/helpers/getStatus";
 import {useEffect, useState} from "react";
@@ -44,11 +44,13 @@ export default function Footer() {
               {[
                 { icon: LogoGithub, href: "https://github.com/waverest-official", label: "GitHub" },
                 { icon: LogoTelegram, href: "https://t.me/waverest_en", label: "Telegram" },
+                { icon: Camera, href: "https://www.instagram.com/_waverest/", label: "Instagram" },
               ].map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
+                  target="_blank"
                   className="w-9 h-9 rounded-lg bg-[#0d1e35] border border-cyan-500/15 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all duration-200"
                 >
                   <Icon width={15} height={15} />

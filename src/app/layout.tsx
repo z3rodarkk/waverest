@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "WaveRest",
+  title: "Waverest",
   description: "from scratch to production.",
 };
 
