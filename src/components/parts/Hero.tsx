@@ -75,7 +75,7 @@ export default function Hero() {
                         deployment — we handle all work.
                     </p>
 
-                    <div className="flex flex-row gap-4">
+                    <div className="flex flex-wrap flex-row gap-4">
                         <Button
                             variant="primary"
                             onClick={() => router.push("/contact")}
