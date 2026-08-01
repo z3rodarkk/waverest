@@ -11,7 +11,7 @@ export default function ServicesHero() {
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
           What we{" "}
           <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
-            locked in
+            focused on
           </span>
         </h1>
         <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
