@@ -1,10 +1,34 @@
 "use client"
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@heroui/react";
-import { ArrowRight } from "@gravity-ui/icons";
+import {Badge} from "@/components/ui/Badge";
+import {Button} from "@heroui/react";
+import {ArrowRight} from "@gravity-ui/icons";
 import InteractiveGrid from "@/components/framer/InteractiveGrid";
+import {useRouter} from "next/navigation";
+import getStatus from "@/lib/helpers/getStatus";
+import {useEffect, useState} from "react";
 
 export default function Hero() {
+    const router = useRouter();
+    const [isAvaliable, setIsAvailable] = useState<boolean>(false);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+
+    useEffect(() => {
+        async function loadStatus() {
+            try {
+                const data = await getStatus();
+                if (data) {
+                    setIsAvailable(data[0].isAvaliable);
+                }
+            } catch (error) {
+                console.error("Failed to load status:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+
+        loadStatus();
+    }, []);
+
     return (
         <section className="relative flex items-center overflow-hidden">
             {/* Gradient background */}
@@ -22,46 +46,50 @@ export default function Hero() {
                     mode="follow"
                 />
                 {/* Floating orbs */}
-                <div className="absolute top-[19%] left-1/4 w-3 h-3 rounded-full bg-cyan-400/60 animate-[float_6s_ease-in-out_infinite]" />
-                <div className="absolute top-[25.5%] right-[32%] w-2 h-2 rounded-full bg-blue-400/50 animate-[float_8s_ease-in-out_infinite_1s]" />
-                <div className="absolute bottom-[19%] left-[45%] w-2 h-2 rounded-full bg-cyan-300/40 animate-[float_7s_ease-in-out_infinite_2s]" />
+                <div className="absolute top-[19%] max-sm:top-[18%] left-1/4 max-sm:left-[24%] w-3 h-3 rounded-full bg-cyan-400/60 animate-[float_6s_ease-in-out_infinite]" />
+                <div className="absolute top-[25.5%] max-sm:top-[41%] right-[32%] w-2 h-2 rounded-full bg-blue-400/50 animate-[float_8s_ease-in-out_infinite_1s]" />
+                <div className="absolute bottom-[19%] max-sm:bottom-[17%] left-[45%] w-2 h-2 rounded-full bg-cyan-300/40 animate-[float_7s_ease-in-out_infinite_2s]" />
             </div>
 
-            <div className="relative max-w-9/10 mx-auto px-6 py-24 lg:py-15">
+            <div className="relative max-w-9/10 mx-auto px-6 py-10 lg:py-15">
                 <div>
                     <Badge className="mb-8">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                        Available for new projects
+                        <span className={`w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse`} />
+                        <p className={isLoading ? "text-slate-300" : isAvaliable ? "text-cyan-500" : "text-cyan-600"}>
+                            {isLoading ? "Loading..." : isAvaliable ? "Available 4 u" : "Currently we're busy :<"}
+                        </p>
                     </Badge>
 
                     <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-8">
                         We build{" "}
                         <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-blue-500 bg-clip-text text-transparent">
-                            products
+                            gems
                         </span>
                         <br />
-                        that ship and scale.
+                        that shine and scale.
                     </h1>
 
                     <p className="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
-                        Waverest is a digital agency crafting high-performance web products with
-                        React, Next.js, Figma, and Supabase. From product vision to live
-                        deployment — we handle the whole stack.
+                        Waverest is a digital agency crafting high-performance web solutions with
+                        React, Next.js, Figma, and Supabase and many other modern tools. From first look to live
+                        deployment — we handle all work.
                     </p>
 
                     <div className="flex flex-row gap-4">
                         <Button
-                            size="lg"
-                            className="animate-gradient text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 font-semibold"
+                            variant="primary"
+                            onClick={() => router.push("/contact")}
+                            className="animate-gradient px-7 py-6 text-lg bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm font-semibold"
                         >
-                            Start a project <ArrowRight width={16} height={16} />
+                            <p className={"flex flex-row gap-2 items-center"}>Place an order <ArrowRight /></p>
                         </Button>
+
                         <Button
                             variant="outline"
-                            size="lg"
-                            className="bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm font-semibold"
+                            onClick={() => router.push("/services")}
+                            className="w-auto h-auto text-lg bg-white/10 text-white border-white/20 hover:bg-white/20 backdrop-blur-sm font-semibold"
                         >
-                            See our work
+                            <p>See more</p>
                         </Button>
                     </div>
                 </div>

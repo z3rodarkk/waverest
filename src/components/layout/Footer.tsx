@@ -1,8 +1,30 @@
+"use client"
 import Link from "next/link";
 import {Envelope, LogoGithub, LogoLinkedin, LogoTelegram} from "@gravity-ui/icons";
 import { WaveMark } from "@/components/ui/WaveMark";
+import getStatus from "@/lib/helpers/getStatus";
+import {useEffect, useState} from "react";
 
 export default function Footer() {
+  const [isAvaliable, setIsAvailable] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    async function loadStatus() {
+      try {
+        const data = await getStatus();
+        if (data) {
+          setIsAvailable(data[0].isAvaliable);
+        }
+      } catch (error) {
+        console.error("Failed to load status:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    loadStatus();
+  }, []);
   return (
     <footer className="bg-[#050c17] border-t border-cyan-500/10">
       <div className="mx-auto px-6 py-16 max-w-9/10">
@@ -16,8 +38,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
-              We design and build modern web products — from first concept to
-              production deployment.
+              From idea to product.
             </p>
             <div className="flex items-center content-center gap-3 mt-1">
               {[
@@ -59,7 +80,7 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4 max-w-9/10">
             <h4 className="text-sm font-semibold text-white uppercase tracking-wider">
               Get in touch
             </h4>
@@ -71,7 +92,9 @@ export default function Footer() {
               waverest.contact@gmail.com
             </a>
             <p className="text-sm text-slate-500 leading-relaxed">
-              Available for new projects.
+              <span className={isLoading ? "text-slate-400" : isAvaliable ? "text-cyan-500" : "text-cyan-600"}>
+                <p>{isLoading ? "Loading..." : isAvaliable ? "Available for new projects." : "Currently we're busy for new projects :<"}</p>
+              </span>
               <br />
               We typically respond within 24 hours.
             </p>

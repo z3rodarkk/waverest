@@ -2,10 +2,10 @@ import { ChevronRight } from "lucide-react";
 
 export default function ProcessTimeline() {
   const process = [
-    { step: "01", title: "Discovery", desc: "We learn your goals, users, and constraints." },
+    { step: "01", title: "Observe", desc: "We learn your goals, users, and requirements." },
     { step: "02", title: "Design", desc: "Figma prototypes, reviewed and iterated with you." },
-    { step: "03", title: "Build", desc: "Incremental delivery with weekly demos." },
-    { step: "04", title: "Ship", desc: "CI/CD pipeline, monitoring, and knowledge transfer." },
+    { step: "03", title: "Build", desc: "Progressive development, reviews and your periodic feedback." },
+    { step: "04", title: "Ship", desc: "Monitoring, support and deployment." },
   ];
 
   return (

@@ -24,7 +24,7 @@ export default function ServicesGrid({ services }: ServicesGridProps) {
   const router = useRouter();
 
   return (
-    <section className="py-24">
+    <section className="py-24 max-lg:py-12">
       <div className="max-w-9/10 mx-auto px-6">
         <div className="flex flex-wrap gap-6">
           {services.map(({ icon: Icon, title, tag, desc, color, border, iconColor }) => (

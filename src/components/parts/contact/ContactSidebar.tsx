@@ -96,8 +96,8 @@ export default function ContactSidebar() {
         <div className="relative z-10">
           <p className="text-sm font-semibold text-cyan-300 mb-1">Response time</p>
           <p className="text-3xl font-extrabold text-white">{"< 24h"}</p>
-          <p className="text-xs text-slate-400 mt-2">
-            We take every enquiry seriously, regardless of project size.
+          <p className="text-xs text-slate-300 mt-2 max-w-9/10">
+            We take every enquiry seriously, regardless of complexity / budget / idea.
           </p>
         </div>
       </Card>
