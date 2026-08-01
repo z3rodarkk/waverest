@@ -1,6 +1,43 @@
-<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 255 143" width="100" height="56">
-    <style>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   version="1.2"
+   viewBox="0 0 255 143"
+   width="100"
+   height="56"
+   id="svg1"
+   sodipodi:docname="logo.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="7"
+     inkscape:cx="33.571429"
+     inkscape:cy="23.571429"
+     inkscape:window-width="1920"
+     inkscape:window-height="1006"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <style
+     id="style1">
         .s0 { fill: #00cfff }
     </style>
-    <path fill-rule="evenodd" class="s0" d="m14.19 60.64c-1.41 0.89 1.48-3.57 2.74-4.67 58.92-51.6 119.41-7.85 138.23 2.27 0.03 0.01-0.03-0.01 0 0 21.13 12.2 51.17 20.61 72.97 6.2 0.17-0.11 5.15-3.79 5.15-3.79 0 0 3.37-2.51 2.91 1.3-0.09 0.78-3.06 3.57-3.71 4.3-61.07 68.41-137.07-57.21-218.28-5.61zm224.29-17.39c1.6-1.57 0.14 2.96-2.24 5.03-15.2 13.26-37.12 19.97-67.84 6.16 31.54 6.05 57.17 1.44 70.08-11.19zm-52.45 58.92c21.67-3.26-5.67 7.08-10.72 7.63-61.54 6.67-79.2-44.07-152.39-21.96 54.81-43.45 110.17 22.3 163.11 14.33z"/>
+  <path
+     fill-rule="evenodd"
+     class="s0"
+     d="m14.19 60.64c-1.41 0.89 1.48-3.57 2.74-4.67 58.92-51.6 119.41-7.85 138.23 2.27 0.03 0.01-0.03-0.01 0 0 21.13 12.2 51.17 20.61 72.97 6.2 0.17-0.11 5.15-3.79 5.15-3.79 0 0 3.37-2.51 2.91 1.3-0.09 0.78-3.06 3.57-3.71 4.3-61.07 68.41-137.07-57.21-218.28-5.61zm224.29-17.39c1.6-1.57 0.14 2.96-2.24 5.03-15.2 13.26-37.12 19.97-67.84 6.16 31.54 6.05 57.17 1.44 70.08-11.19zm-52.45 58.92c21.67-3.26-5.67 7.08-10.72 7.63-61.54 6.67-79.2-44.07-152.39-21.96 54.81-43.45 110.17 22.3 163.11 14.33z"
+     id="path1" />
 </svg>
