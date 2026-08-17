@@ -12,13 +12,19 @@ export default function CTABanner() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="relative rounded-3xl overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-800" />
+          <style>{`
+            @keyframes grid-scroll {
+              from { background-position: 0 0; }
+              to   { background-position: 40px 0; }
+            }
+          `}</style>
           <div
             className="absolute inset-0 opacity-10"
             style={{
               backgroundImage:
                 "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
               backgroundSize: "40px 40px",
-              animation: "pulse 2s infinite",
+              animation: "grid-scroll 1.5s linear infinite",
             }}
           />
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4" />

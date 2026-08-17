@@ -158,7 +158,7 @@ export default function ContactForm() {
             type="submit"
             size="lg"
             isDisabled={sending}
-            className="w-full sm:w-auto bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 font-semibold"
+            className="w-full sm:w-auto bg-cyan-500 hover:bg-cyan-400 text-white font-semibold"
           >
             {sending ? (
               <>

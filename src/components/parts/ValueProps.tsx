@@ -34,7 +34,12 @@ export default function ValueProps() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {valueProps.map(({ icon: Icon, title, desc }) => (
-            <Card key={title} className="p-8">
+            <Card key={title} hover={false} className="p-8 relative group/card">
+              {/* cyan corner brackets */}
+              <span className="pointer-events-none absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-cyan-500 rounded-tl-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+              <span className="pointer-events-none absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-cyan-500 rounded-tr-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+              <span className="pointer-events-none absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-cyan-500 rounded-bl-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
+              <span className="pointer-events-none absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-cyan-500 rounded-br-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-500/20 flex items-center justify-center mb-3">
                 <Icon width={22} height={22} className="text-cyan-400" />
               </div>
