@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/Card";
 import Image from "next/image";
 
 export default function Stack() {
-    const toolkit = ["React", "Next.js", "Figma", "Tailwind", "Payload", "Supabase"];
+    const toolkit = ["React", "Next.js", "Figma", "Tailwind", "Directus", "Supabase"];
 
     function normalizeToolName(toolName: string) {
         let normalizedToolName = toolName.replace(/\./g,' ');

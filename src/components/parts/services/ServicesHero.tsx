@@ -9,7 +9,7 @@ export default function ServicesHero() {
       <div className="relative max-w-7xl mx-auto px-6 text-center">
         <Badge className="mb-6">Services</Badge>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
-          What we{" "}
+          What we're{" "}
           <span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
             focused on
           </span>

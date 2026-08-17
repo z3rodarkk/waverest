@@ -28,7 +28,7 @@ export default function ServicesGrid({ services }: ServicesGridProps) {
       <div className="max-w-9/10 mx-auto px-6">
         <div className="flex flex-wrap gap-6">
           {services.map(({ icon: Icon, title, tag, desc, color, border, iconColor }) => (
-            <Card key={title} className="p-8 flex flex-col gap-5 flex-1 min-w-[320px]">
+            <Card key={title} hover={false} className="p-8 flex flex-col gap-5 flex-1 min-w-[320px] transition-colors duration-300 hover:border-cyan-500">
               <div className="flex items-start justify-between">
                 <div
                   className={`w-[52px] h-[52px] rounded-xl bg-gradient-to-br flex items-center justify-center border ${color} ${border}`}
@@ -46,11 +46,14 @@ export default function ServicesGrid({ services }: ServicesGridProps) {
               <div className="mt-auto pt-2">
                 <Button
                   variant="ghost"
+                  disableRipple
                   onClick={() => router.push("/contact")}
-                  className="text-cyan-400 hover:text-cyan-300 font-semibold p-0 h-auto min-w-0 inline-flex items-center gap-1"
+                   className="text-cyan-400 font-semibold p-0 h-auto min-w-0 inline-flex items-center gap-1 hover:bg-transparent"
                 >
-                  Learn more
-                  <ArrowRight size={14} />
+                  <span className="inline-flex items-center gap-1 group/btn">
+                    Learn more
+                    <ArrowRight size={14} className="transition-transform duration-200 group-hover/btn:translate-x-1" />
+                  </span>
                 </Button>
               </div>
             </Card>

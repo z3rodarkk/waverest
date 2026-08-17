@@ -2,9 +2,9 @@
 
 export default function Stats() {
   const stats = [
-    { value: "5", label: "Projects delivered" },
-    { value: "2", label: "Years of experience" },
-    { value: "6", label: "Native languages we communicate" },
+    { value: "4", label: "Projects delivered" },
+    { value: "3", label: "Years of experience" },
+    { value: "5", label: "Languages we communicate natively" },
     { value: "7+", label: "Modern tools in toolkit" },
   ];
 
