@@ -32,10 +32,16 @@ export default async function sendEmail(form: ContactForm) {
 
         const resend = new Resend(apiKey);
 
+        // Server-side email format validation (bypasses client-side type="email")
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(form.email.trim())) {
+            return { success: false, error: "Invalid email address" };
+        }
+
         // Basic validation and sanitization
         const cleanedForm = {
             name: escapeHtml(form.name.trim().slice(0, 100)),
-            email: form.email.trim().slice(0, 254), // Email max length
+            email: escapeHtml(form.email.trim().slice(0, 254)),
             company: escapeHtml(form.company.trim().slice(0, 100)),
             message: escapeHtml(form.message.trim().slice(0, 2000)),
         };
