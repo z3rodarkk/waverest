@@ -44,10 +44,9 @@ export default function ServicesGrid({ services }: ServicesGridProps) {
                 <p className="text-sm text-slate-400 leading-relaxed">{desc}</p>
               </div>
               <div className="mt-auto pt-2">
-                <Button
-                  variant="ghost"
-                  disableRipple
-                  onClick={() => router.push("/contact")}
+                 <Button
+                   variant="ghost"
+                   onClick={() => router.push("/contact")}
                    className="text-cyan-400 font-semibold p-0 h-auto min-w-0 inline-flex items-center gap-1 hover:bg-transparent"
                 >
                   <span className="inline-flex items-center gap-1 group/btn">
