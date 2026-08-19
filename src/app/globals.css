@@ -2,6 +2,13 @@
 @import 'tailwind-animations';
 @import "@heroui/styles";
 
+/* CSS Houdini API — required for animated conic-gradient */
+@property --gradient-angle {
+    syntax: "<angle>";
+    initial-value: 90deg;
+    inherits: false;
+}
+
 @font-face {
     font-family: 'Plus Jakarta Sans';
     src: url('../../public/PlusJakarataSans.ttf') format('truetype');
@@ -127,7 +134,52 @@
 
 
 
-/* Utility classes */
-.bg-gradient-radial {
-    background: radial-gradient(ellipse at center, var(--tw-gradient-stops));
+/* Utility classes REDUNDAND WORKS WITHOUT IT */
+/*.bg-gradient-radial {*/
+/*    background: radial-gradient(ellipse at center, var(--tw-gradient-stops));*/
+/*}*/
+
+/* Rotating conic-gradient glow — stat cards */
+@keyframes card-rotate {
+    0%   { --gradient-angle: 0deg; }
+    100% { --gradient-angle: 360deg; }
+}
+
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.card-glow-wrapper {
+    position: relative;
+    border-radius: var(--radius-xl);
+}
+
+.card-glow-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: var(--radius-xl);
+    background: conic-gradient(
+        from var(--gradient-angle),
+        #00ffd9,
+        #162536,
+        #00deff
+    );
+    animation: card-rotate 2s linear infinite;
+    z-index: 0;
+}
+
+.card-glow-wrapper > * {
+    position: relative;
+    z-index: 1;
 }

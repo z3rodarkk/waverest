@@ -68,6 +68,7 @@ export default function Footer() {
               {[
                 { to: "/", label: "Home" },
                 { to: "/services", label: "Services" },
+                { to: "/team", label: "Team" },
                 { to: "/contact", label: "Contact" },
               ].map(({ to, label }) => (
                 <Link

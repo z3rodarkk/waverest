@@ -1,5 +1,5 @@
 import {ComponentType, SVGProps, useState} from "react";
-import {Wrench, Comments, Bars, AlmostEqual, House} from "@gravity-ui/icons";
+import {Wrench, Comments, Bars, AlmostEqual, House, Persons} from "@gravity-ui/icons";
 import {Button, Drawer} from "@heroui/react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
@@ -15,6 +15,7 @@ export function NavDrawer() {
     const navItems = [
         {icon: House, label: "Main", url: "/"},
         {icon: Wrench, label: "Services", url: "/services"},
+        {icon: Persons, label: "Team", url: "/team"},
         {icon: Comments, label: "Contact", url: "/contact"}
     ] as const
 

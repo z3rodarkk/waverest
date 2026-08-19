@@ -51,6 +51,14 @@ npm run lint     # Lint code with Biome
 npm run format   # Format code with Biome
 ```
 
+### Stripe Webhook Development
+
+To test Stripe webhooks locally, run the Stripe CLI in a separate terminal:
+
+```bash
+stripe listen --forward-to localhost:3000/api/webhooks/stripe
+```
+
 ## Project Structure
 
 ```
