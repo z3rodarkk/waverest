@@ -48,7 +48,7 @@ export default function ServicesPage() {
     {
       icon: Package,
       title: "CMS",
-      tag: "Payload CMS",
+      tag: "Directus / Ghost CMS",
       desc: "Need a heavily content-oriented site? We build headless CMS setups with Directus — giving your team a simple powerful admin panel while keeping the frontend completely separated.",
       color: "from-violet-500/20 to-purple-600/20",
       border: "border-violet-500/20",
