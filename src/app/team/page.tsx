@@ -44,6 +44,7 @@ const team: TeamMember[] = [
     name: "Kirill",
     role: "Co-founder",
     title: "Backend & Marketing",
+    image: "/kirill.jpg",
     disciplines: ["Supabase / Postgres", "Infrastructure", "Growth"],
     bio: "Owns the data layer and the business presence. Keeps the backend stuff reinforced and manages marketing.",
     ownership: [
@@ -147,14 +148,14 @@ export default function TeamPage() {
               </h2>
               <div>
                 <p className="text-slate-300 leading-relaxed mb-4">
-                  Waverest is a remote digital studio evolving since 2023. Firstly, we were known as a hellpc, sooner we became cosmic,
+                  Waverest is a remote web agency evolving since 2023. Firstly, we were known as a hellpc, sooner we became cosmic,
                     and finally we are waverest. Every rebranding was a knowledge and significant tech stack change - from only HTML CSS JS PHP to the most modern and bleeding-edge tools.
                 </p>
                 <p className="text-slate-400 leading-relaxed">
-                  We work across design, full-stack engineering, and backend
-                  infrastructure. Everything ships from the same two people who
-                  scoped it. That means faster decisions, tighter quality,
-                  and a single point of contact from kickoff to launch.
+                  We work across design, full-stack development,
+                  infrastructure. Everything ships from us - two devs.
+                  That means faster and better decisions, early demos
+                  and quick communication between us and you.
                 </p>
               </div>
             </div>
@@ -210,11 +211,11 @@ export default function TeamPage() {
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
                 "Full source code + github repository",
-                "Domain registration on your credentals",
-                "Hosting under your account",
-                "Database credentials and backups",
-                "Design files and assets",
-                "Complete documentation"
+                "Domain registration on your credentials",
+                "Any CMS ownership",
+                "DB-related stuff",
+                "Complete documentation",
+                "And on your request",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2.5 text-sm text-slate-400">
                   <span className="mt-1 w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0" />

@@ -27,11 +27,11 @@ export default function Stack() {
                     </p>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 max-w-5xl mx-auto">
                     {toolkit.map((tech) => (
                         <Card
                             key={tech}
-                            className="w-30 p-6 flex flex-col items-center gap-3 text-center group cursor-default"
+                            className="p-6 flex flex-col items-center gap-3 text-center group cursor-default"
                         >
                             <div className="transition-transform duration-300 group-hover:scale-110">
                                 <Image src={`/${normalizeToolName(tech)}.svg`} alt={tech} width={30} height={30}></Image>

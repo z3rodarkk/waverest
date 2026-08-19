@@ -111,7 +111,7 @@ export default function ContactForm() {
 
   return (
 
-    <Card className="p-8" hover={false}>
+    <Card className="p-8 !h-auto" hover={false}>
       <h2 className="text-xl font-bold text-white mb-1">Send us a message</h2>
       <p className="text-sm text-slate-400 mb-8">
         Fill in the form and we'll get back to you within one business day.

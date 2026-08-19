@@ -30,13 +30,10 @@ export default function Footer() {
       <div className="mx-auto px-6 py-16 max-w-9/10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2.5">
-              <WaveMark size={24} />
-              <span className="text-base font-bold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
-                Waverest
-              </span>
-            </div>
+          <div className="flex flex-col gap-2">
+            <span className="text-base font-bold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
+              Waverest
+            </span>
             <p className="text-sm text-slate-400 leading-relaxed max-w-xs">
               From idea to product.
             </p>

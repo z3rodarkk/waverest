@@ -17,13 +17,25 @@ export default function ServicesCTA() {
           We take on a limited number of projects each 3 months to ensure every client
           gets our full attention and quality prod. Drop us a message and we'll see if everything plays.
         </p>
-        <Button
-          size="lg"
-          onClick={() => router.push("/contact")}
-          className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 font-semibold"
-        >
-          Start a conversation <ArrowRight size={16} />
-        </Button>
+        <div className={"btns-wrap flex flex-row justify-center gap-5"}>
+          <Button
+              size="lg"
+              onClick={() => router.push("/contact")}
+              className="group text-white flex flex-row items-center"
+          >
+            Start a conversation <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </Button>
+
+          <Button
+              size="lg"
+              onClick={() => router.push("/team")}
+              className="group text-white flex flex-row items-center"
+              variant={"secondary"}
+          >
+            See who we are
+          </Button>
+        </div>
+
       </div>
     </section>
   );
