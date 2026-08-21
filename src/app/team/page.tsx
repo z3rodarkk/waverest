@@ -41,7 +41,7 @@ const team: TeamMember[] = [
     },
   },
   {
-    name: "Kirill",
+    name: "Kirill Bulgakov",
     role: "Co-founder",
     title: "Backend & Marketing",
     image: "/kirill.jpg",
