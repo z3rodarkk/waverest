@@ -5,7 +5,7 @@ import {Camera, LogoGithub, LogoTelegram} from "@gravity-ui/icons";
 export default function ContactSidebar() {
   const contactItems = [
     { icon: Mail, label: "Email", value: "waverest.contact@gmail.com", href: "mailto:waverest.contact@gmail.com" },
-    { icon: Globe, label: "Website", value: "waverest.org", href: "waverest.org" },
+    { icon: Globe, label: "Website", value: "waverest.org", href: "https://waverest.org" },
     { icon: MapPin, label: "Location", value: "Remote — worldwide", href: undefined },
   ];
 
